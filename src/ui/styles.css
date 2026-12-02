@@ -1,0 +1,20 @@
+/* Reference Pins — scoped to .rpn-* and [data-rpn-pinned] */
+.rpn-area { margin: 18px 0 6px; }
+.rpn-section { border: 1px solid rgba(127, 127, 127, 0.22); border-radius: 10px; background: rgba(217, 130, 43, 0.05); padding: 4px 10px 8px; }
+.rpn-header { all: unset; display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 2px; cursor: pointer; font-weight: 700; font-size: 14px; }
+.rpn-header:focus-visible { outline: 2px solid #2d72d2; border-radius: 6px; }
+.rpn-caret { display: inline-block; transition: transform 120ms ease; opacity: 0.6; }
+.rpn-caret--open { transform: rotate(90deg); }
+.rpn-count { font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 9px; background: rgba(217, 130, 43, 0.18); color: #c87619; line-height: 18px; }
+.rpn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rpn-item { position: relative; border-radius: 8px; padding: 2px 4px 4px; background: rgba(127, 127, 127, 0.05); }
+.rpn-item--stale { opacity: 0.6; }
+.rpn-tools { display: flex; align-items: center; gap: 2px; min-height: 24px; }
+.rpn-spacer { flex: 1; }
+.rpn-tools .bp3-button { opacity: 0.45; }
+.rpn-item:hover .rpn-tools .bp3-button, .rpn-tools .bp3-button:focus { opacity: 1; }
+.rpn-stale { font-size: 11px; font-weight: 600; color: #c87619; }
+.rpn-block { margin-top: -6px; }
+[data-rpn-pinned] { position: relative; }
+:root.rpn-dup-mark [data-rpn-pinned]::before { content: "📌 pinned"; position: absolute; right: 4px; top: 2px; font-size: 10px; font-weight: 700; color: #c87619; opacity: 0.8; z-index: 1; }
+:root.rpn-dup-hide [data-rpn-pinned] { display: none !important; }
