@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0 — 2026-12-01
+
+First release.
+
+- **Hubs drown in references.** The decision, the definition, the canonical note — buried under daily-note chatter. Pin them.
+- **Native blocks.** Pinned references are rendered by Roam itself with their breadcrumb; edit them in place.
+- **Always first.** The pinned section sits above Linked References (or under the title) and survives paging, filters and re-renders.
+- **Tidy.** Pinned blocks are marked 📌 in the normal list (or hidden there), stale pins are greyed, deleted ones vanish.
