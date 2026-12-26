@@ -150,4 +150,51 @@ describe("pinned area (AC-1..AC-4, AC-8, AC-9)", () => {
     });
     expect(controller.pins(target)).toEqual([a]);
   });
+
+  // Roam Depot PR #1579: pinning a {{query}} block left the pinned area flashing. The rendered query holds
+  // its own .rm-reference-main, which was taken for the page's Linked References.
+  it("keeps the area mounted when a pinned query renders its own reference list (#1579)", async () => {
+    await act(async () => {
+      controller.pin(a);
+      controller.sync();
+      await flush();
+    });
+    const area = document.querySelector(".rpn-area")!;
+    area.querySelector(".rpn-block")!.innerHTML = `<div class="rm-query"><div class="rm-reference-main"><div class="rm-reference-item"><div id="block-input-query-${a}"></div></div></div></div>`;
+    for (let i = 0; i < 3; i++) {
+      await act(async () => {
+        controller.sync();
+        await flush();
+      });
+      expect(document.querySelector(".rpn-area")).toBe(area);
+    }
+    expect(area.isConnected).toBe(true);
+    expect(area.nextElementSibling?.classList.contains("rm-reference-main")).toBe(true);
+    expect(area.querySelector("[data-rpn-pinned]")).toBeNull();
+  });
+
+  it("ignores a query in the page body when looking for Linked References (#1579)", async () => {
+    document.querySelector(".page-body")!.innerHTML = `<div class="roam-block-container"><div class="rm-query"><div class="rm-reference-main"></div></div></div>`;
+    await act(async () => {
+      controller.pin(a);
+      controller.sync();
+      await flush();
+    });
+    expect(document.querySelector(".rpn-area")!.parentElement?.classList.contains("refs-parent")).toBe(true);
+  });
+
+  it("does not remount below the title on every sync (#1579)", async () => {
+    controller.store.set("position", "below-title");
+    await act(async () => {
+      controller.pin(a);
+      controller.sync();
+      await flush();
+    });
+    const area = document.querySelector(".rpn-area");
+    await act(async () => {
+      controller.sync();
+      await flush();
+    });
+    expect(document.querySelector(".rpn-area")).toBe(area);
+  });
 });

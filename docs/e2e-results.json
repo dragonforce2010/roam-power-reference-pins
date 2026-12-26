@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02T05:24:44.841Z",
+  "date": "2026-12-26T00:10:40.516Z",
   "results": [
     {
       "name": "installs as developer extension",
@@ -9,7 +9,7 @@
     {
       "name": "single UI after install (0 root(s))",
       "ok": true,
-      "detail": "{\"roots\":0,\"styles\":1,\"nodes\":1,\"classes\":[\"rpn-dup-mark\"],\"api\":\"object\"}"
+      "detail": "{\"roots\":0,\"styles\":1,\"nodes\":2,\"classes\":[\"rpn-dup-mark\"],\"api\":\"object\"}"
     },
     {
       "name": "single UI after reload (Roam loads twice)",
@@ -50,6 +50,16 @@
       "name": "editing inside the pinned area writes to the original block (AC-2)",
       "ok": true,
       "detail": "Decision: [[Project Nimbus]] ships the beta on Dec 15 (confirmed)"
+    },
+    {
+      "name": "a pinned query stays put, position above-refs (#1579)",
+      "ok": true,
+      "detail": "{\"nested\":true,\"changes\":0,\"same\":true}"
+    },
+    {
+      "name": "a pinned query stays put, position below-title (#1579)",
+      "ok": true,
+      "detail": "{\"nested\":true,\"changes\":0,\"same\":true}"
     },
     {
       "name": "no pinned area in the daily-notes log (AC-9)",

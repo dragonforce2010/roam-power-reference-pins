@@ -22,6 +22,20 @@ export interface PageView {
 export const AREA_CLASS = "rpn-area";
 const ROOT = "data-rpn-root";
 
+/**
+ * The page's own Linked References. A {{query}} renders a `.rm-reference-main` too, in the page body
+ * or inside the pinned area itself; taking that one for the page's made the area remount forever.
+ */
+function linkedReferences(article: Element): Element | null {
+  return [...article.querySelectorAll(".rm-reference-main")].find((el) => !el.closest(`.${AREA_CLASS}, .roam-block-container, .rm-query`)) ?? null;
+}
+
+/** True for changes inside the pinned area. The target decides: removed nodes no longer have ancestors. */
+export function isOwnMutation(record: MutationRecord): boolean {
+  if (record.target instanceof Element && record.target.closest(`.${AREA_CLASS}`)) return true;
+  return [...record.addedNodes, ...record.removedNodes].every((node) => node instanceof Element && node.classList.contains(AREA_CLASS));
+}
+
 /** The insertion point for the pinned area inside the main window's single-page view. */
 export function findAnchor(position: "above-refs" | "below-title"): { parent: Element; before: Element | null } | null {
   const article = document.querySelector(".roam-body-main .roam-article");
@@ -29,9 +43,12 @@ export function findAnchor(position: "above-refs" | "below-title"): { parent: El
   if (position === "below-title") {
     const title = article.querySelector(".rm-title-display");
     const holder = title?.closest(".rm-title-display-container") ?? title?.parentElement ?? null;
-    if (holder?.parentElement) return { parent: holder.parentElement, before: holder.nextElementSibling };
+    if (holder?.parentElement) {
+      const next = holder.nextElementSibling;
+      return { parent: holder.parentElement, before: next?.classList.contains(AREA_CLASS) ? next.nextElementSibling : next };
+    }
   }
-  const refs = article.querySelector(".rm-reference-main");
+  const refs = linkedReferences(article);
   if (refs?.parentElement) return { parent: refs.parentElement, before: refs };
   return { parent: article, before: null };
 }
@@ -145,6 +162,7 @@ export class PinsController {
     });
     if (!set.size) return;
     for (const item of document.querySelectorAll(".roam-body-main .rm-reference-main .rm-reference-item")) {
+      if (item.closest(`.${AREA_CLASS}`)) continue;
       const input = item.querySelector("[id^='block-input-']");
       const uid = input?.id.slice(-9);
       if (uid && set.has(uid)) item.setAttribute("data-rpn-pinned", uid);

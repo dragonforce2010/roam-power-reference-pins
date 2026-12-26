@@ -1,6 +1,6 @@
 {
   "name": "roam-power-reference-pins",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Pin the references that matter to the top of a page's Linked References.",
   "license": "MIT",

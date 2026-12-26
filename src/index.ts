@@ -10,7 +10,7 @@ import { startInstance, stopInstance } from "./core/lifecycle";
 import { SettingsStore } from "./core/settings-store";
 import { StyleSlots } from "./core/style-slots";
 import { Toaster, toastCss } from "./core/toast";
-import { PinsController } from "./controller";
+import { isOwnMutation, PinsController } from "./controller";
 import { isPinMap, references, type PinMap } from "./pins";
 import { SCHEMA } from "./settings";
 import { STRINGS } from "./strings";
@@ -19,7 +19,7 @@ import { settingsCss } from "./ui/settings-panel";
 import { SettingsTab } from "./ui/SettingsTab";
 import css from "./ui/styles.css";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 const INSTANCE = "__roamReferencePins";
 const API_NAME = "roamReferencePins";
 
@@ -48,7 +48,7 @@ function onload({ extensionAPI }: OnloadArgs) {
   let pending = 0;
   const body = document.querySelector(".roam-body-main") ?? document.body;
   observe(lifecycle, body, { childList: true, subtree: true }, (records) => {
-    if (records.every((r) => [...r.addedNodes, ...r.removedNodes].every((n) => n instanceof Element && n.closest?.(".rpn-area")))) return;
+    if (records.every(isOwnMutation)) return;
     if (pending) return;
     pending = window.setTimeout(() => {
       pending = 0;

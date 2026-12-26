@@ -45,6 +45,12 @@ export async function run({ page, c, H, mediaDir }) {
   c.check("one pinned area after Roam re-renders (AC-4)", single === 1, single);
 
   // Edit through the pinned area: Roam's own block editor writes back to the original block (AC-2)
+  // A loading layer covers the page for a moment after the reload.
+  await H.waitFor(page, () => {
+    const el = document.querySelector(".rpn-area .rm-block-main .rm-block-text");
+    const r = el?.getBoundingClientRect();
+    return !!r && el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+  }, undefined, 15000);
   await page.click(".rpn-area .rm-block-main .rm-block-text", { label: "edit pinned block" });
   await H.waitFor(page, () => !!document.querySelector(".rpn-area textarea.rm-block-input"), undefined, 5000);
   // End only reaches the end of the visual line in a wrapped textarea; put the caret at the end explicitly.
@@ -58,6 +64,42 @@ export async function run({ page, c, H, mediaDir }) {
   const edited = await page.evaluate((uid) => window.roamAlphaAPI.pull("[:block/string]", [":block/uid", uid])[":block/string"], decision);
   c.check("editing inside the pinned area writes to the original block (AC-2)", edited.endsWith("(confirmed)"), edited);
   await page.evaluate(([uid, s]) => window.roamAlphaAPI.data.block.update({ block: { uid, string: s.replace(" (confirmed)", "") } }), [decision, edited]);
+
+  // Roam Depot PR #1579: a pinned {{query}} renders its own .rm-reference-main; the area kept remounting.
+  const queries = await H.demoPage(page, { title: "Nimbus queries", plugin: "Reference Pins", demo: "pinned query", blocks: ['{{[[query]]: "Open Nimbus tasks" {and: [[TODO]] [[Project Nimbus]]}}}'] });
+  const query = Object.values(queries.uids)[0];
+  await page.waitForTimeout(800);
+  for (const position of ["above-refs", "below-title"]) {
+    await H.chooseSetting(page, SLUG, position);
+    const stable = await page.evaluate(
+      async ([name, target, uid]) => {
+        const api = window[name];
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        if (!api.pins(target).includes(uid)) api.pin(uid);
+        for (let i = 0; i < 40 && !document.querySelector(".rpn-area .rm-reference-main"); i++) await wait(100);
+        const nested = !!document.querySelector(".rpn-area .rm-reference-main");
+        await wait(500);
+        const area = document.querySelector(".rpn-area");
+        let changes = 0;
+        const isArea = (n) => n instanceof Element && n.classList.contains("rpn-area");
+        const observer = new MutationObserver((records) => records.forEach((r) => (changes += [...r.addedNodes, ...r.removedNodes].filter(isArea).length)));
+        observer.observe(document.body, { childList: true, subtree: true });
+        const article = document.querySelector(".roam-body-main .roam-article");
+        for (let i = 0; i < 12; i++) {
+          article.appendChild(document.createElement("i")).remove(); // any page update triggers a sync
+          await api.refresh();
+          await wait(200);
+        }
+        observer.disconnect();
+        return { nested, changes, same: area !== null && document.querySelector(".rpn-area") === area };
+      },
+      [API, target.uid, query],
+    );
+    c.check(`a pinned query stays put, position ${position} (#1579)`, stable.nested && stable.changes === 0 && stable.same, stable);
+    if (mediaDir) await H.lightAndDark(page, `${mediaDir}/e2e-query-${position}`);
+  }
+  await H.chooseSetting(page, SLUG, "above-refs");
+  await page.evaluate(([name, target, uid]) => window[name].unpin(target, uid), [API, target.uid, query]);
 
   // Native filter semantics for the 1.1 "mute source" feature (PRD-04 FR-5): observation only.
   const filter = await page.evaluate(async (title) => {

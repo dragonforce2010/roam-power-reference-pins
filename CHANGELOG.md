@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-25
+
+- Fixed: pinning a block with a `{{query}}` made the pinned section flash, because the query's own result list was taken for the page's Linked References.
+- Fixed: with the position set to “below the title”, the section was rebuilt on every page update.
+
 ## 1.0.0 — 2026-12-01
 
 First release.
