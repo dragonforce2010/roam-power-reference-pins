@@ -19,7 +19,7 @@ import { settingsCss } from "./ui/settings-panel";
 import { SettingsTab } from "./ui/SettingsTab";
 import css from "./ui/styles.css";
 
-export const VERSION = "1.0.1";
+export const VERSION = "1.0.2";
 const INSTANCE = "__roamReferencePins";
 const API_NAME = "roamReferencePins";
 

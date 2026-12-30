@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-30
+
+- Fixed: with pinned blocks set to “hide”, they also disappeared from query results on the page. Only the page's Linked References are affected now.
+
 ## 1.0.1 — 2026-12-25
 
 - Fixed: pinning a block with a `{{query}}` made the pinned section flash, because the query's own result list was taken for the page's Linked References.

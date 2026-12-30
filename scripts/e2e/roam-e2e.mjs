@@ -101,6 +101,26 @@ export async function run({ page, c, H, mediaDir }) {
   await H.chooseSetting(page, SLUG, "above-refs");
   await page.evaluate(([name, target, uid]) => window[name].unpin(target, uid), [API, target.uid, query]);
 
+  // Roam Depot PR #1579, follow-up: "Hide" must not touch the results of a query on the page.
+  await H.chooseSetting(page, SLUG, "hide");
+  const list = await page.evaluate(async (parent) => {
+    const uid = window.roamAlphaAPI.util.generateUID();
+    await window.roamAlphaAPI.data.block.create({ location: { "parent-uid": parent, order: "last" }, block: { uid, string: '{{[[query]]: "All Nimbus notes" {and: [[Project Nimbus]] {not: [[TODO]]}}}}' } });
+    return uid;
+  }, target.uid);
+  const inQuery = await H.waitFor(page, (uid) => [...document.querySelectorAll(".roam-article .roam-block-container .rm-reference-main .rm-reference-item")].some((e) => !e.closest(".rpn-area") && e.querySelector(`[id$="${uid}"]`)), decision, 15000);
+  await page.evaluate((api) => window[api].refresh(), API);
+  await page.waitForTimeout(800);
+  const shown = await page.evaluate((uid) => {
+    const items = [...document.querySelectorAll(".roam-article .rm-reference-item")].filter((e) => !e.closest(".rpn-area") && e.querySelector(`[id$="${uid}"]`));
+    const visible = (e) => e.getBoundingClientRect().height > 0;
+    return { query: items.filter((e) => e.closest(".roam-block-container")).map(visible), refs: items.filter((e) => !e.closest(".roam-block-container")).map(visible) };
+  }, decision);
+  c.check("Hide removes the pinned block from Linked References but not from query results (#1579)", inQuery && shown.query.length > 0 && shown.query.every(Boolean) && shown.refs.length > 0 && !shown.refs.some(Boolean), { inQuery, ...shown });
+  if (mediaDir) await H.lightAndDark(page, `${mediaDir}/e2e-hide-with-query`);
+  await page.evaluate((uid) => window.roamAlphaAPI.data.block.delete({ block: { uid } }), list);
+  await H.chooseSetting(page, SLUG, "mark");
+
   // Native filter semantics for the 1.1 "mute source" feature (PRD-04 FR-5): observation only.
   const filter = await page.evaluate(async (title) => {
     const api = window.roamAlphaAPI;

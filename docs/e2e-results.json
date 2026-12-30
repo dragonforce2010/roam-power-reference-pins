@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26T00:10:40.516Z",
+  "date": "2026-12-30T17:50:50.997Z",
   "results": [
     {
       "name": "installs as developer extension",
@@ -60,6 +60,11 @@
       "name": "a pinned query stays put, position below-title (#1579)",
       "ok": true,
       "detail": "{\"nested\":true,\"changes\":0,\"same\":true}"
+    },
+    {
+      "name": "Hide removes the pinned block from Linked References but not from query results (#1579)",
+      "ok": true,
+      "detail": "{\"inQuery\":true,\"query\":[true],\"refs\":[false]}"
     },
     {
       "name": "no pinned area in the daily-notes log (AC-9)",

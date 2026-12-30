@@ -183,6 +183,21 @@ describe("pinned area (AC-1..AC-4, AC-8, AC-9)", () => {
     expect(document.querySelector(".rpn-area")!.parentElement?.classList.contains("refs-parent")).toBe(true);
   });
 
+  // Roam Depot PR #1579, follow-up: "Hide" also hid pinned blocks from the results of queries on the page.
+  it("marks pinned blocks in Linked References only, not in query results (#1579)", async () => {
+    const results = `<div class="rm-query"><div class="rm-reference-main"><div class="rm-reference-item"><div id="block-input-query-${a}"></div></div></div></div>`;
+    document.querySelector(".page-body")!.innerHTML = `<div class="roam-block-container">${results}</div>`;
+    const refs = document.querySelector(".refs-parent > .rm-reference-main")!;
+    refs.insertAdjacentHTML("beforeend", `<div class="rm-reference-item"><div id="block-input-main-window-${b}"></div>${results}</div>`); // a linked reference that is a query
+    await act(async () => {
+      controller.pin(a);
+      controller.sync();
+      await flush();
+    });
+    expect([...document.querySelectorAll("[data-rpn-pinned]")]).toEqual([refs.querySelector(":scope > .rm-reference-item")]);
+    expect(document.querySelector(".rm-query [data-rpn-pinned]")).toBeNull();
+  });
+
   it("does not remount below the title on every sync (#1579)", async () => {
     controller.store.set("position", "below-title");
     await act(async () => {

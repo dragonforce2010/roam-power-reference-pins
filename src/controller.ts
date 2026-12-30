@@ -154,15 +154,17 @@ export class PinsController {
     this.mountedFor = "";
   }
 
-  /** Adds `data-rpn-pinned` to native reference items that render a pinned block. */
+  /** Adds `data-rpn-pinned` to the page's Linked References that render a pinned block, not to query results. */
   markDuplicates(pins: string[]): void {
     const set = new Set(pins);
     document.querySelectorAll("[data-rpn-pinned]").forEach((el) => {
       if (!set.size || !set.has(el.getAttribute("data-rpn-pinned") ?? "")) el.removeAttribute("data-rpn-pinned");
     });
     if (!set.size) return;
-    for (const item of document.querySelectorAll(".roam-body-main .rm-reference-main .rm-reference-item")) {
-      if (item.closest(`.${AREA_CLASS}`)) continue;
+    const article = document.querySelector(".roam-body-main .roam-article");
+    const refs = article && linkedReferences(article);
+    for (const item of refs?.querySelectorAll(".rm-reference-item") ?? []) {
+      if (item.closest(".rm-reference-main") !== refs) continue; // a query inside a linked reference
       const input = item.querySelector("[id^='block-input-']");
       const uid = input?.id.slice(-9);
       if (uid && set.has(uid)) item.setAttribute("data-rpn-pinned", uid);
