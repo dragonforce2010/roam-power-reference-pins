@@ -1,14 +1,18 @@
 # Roam Power Reference Pins 引用置顶
 
-**把重要的引用置顶到任意页面 Linked References 的最上方。置顶块原生渲染、可直接编辑，无论引用堆积多少都排在第一。**
+**真正重要的那条引用，埋在另外 200 条下面。把它置顶：它会一直排在 Linked References 最上面，还能直接编辑。**
 
-![Roam Power Reference Pins](docs/media/hero.png)
+![Roam Power Reference Pins](https://raw.githubusercontent.com/dragonforce2010/roam-power-reference-pins/main/docs/media/market.gif)
+
+- 📌 **右键一条引用，置顶，完成。**
+- ✏️ **是原来的块，不是副本。** 直接就能改。
+- 🔝 **永远第一，** 不管引用堆了多少。
 
 ▶ **[在 YouTube 看演示](https://youtu.be/_YrhPVrDsUs)** · [50 秒看完 10 个 Roam Power 插件](https://youtu.be/i9vgICCSAX0)
 
-[English](README.md)
+[English](https://github.com/dragonforce2010/roam-power-reference-pins/blob/main/README.md)
 
-## 为什么用它
+## 细节
 
 - **中枢页面会被引用淹没。** 关键决策、定义、权威笔记被日记流水埋没——把它们置顶。
 - **原生块。** 置顶的引用由 Roam 自己渲染并带面包屑，可原地编辑。
@@ -26,7 +30,7 @@
 1. 打开页面，右键某条引用的圆点 → Extensions → **Pin to top of this page's references**。
 2. 在置顶区用 ↑/↓ 调整顺序、在侧栏打开或取消置顶。
 
-![demo](docs/media/demo.gif)
+![Roam Power Reference Pins](https://raw.githubusercontent.com/dragonforce2010/roam-power-reference-pins/main/docs/media/hero.png)
 
 ## 命令
 

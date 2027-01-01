@@ -1,14 +1,18 @@
 # Roam Power Reference Pins
 
-**Pin the references that matter to the top of any page's Linked References. Pinned blocks render natively, stay editable, and stay first no matter how many references pile up.**
+**The one reference that matters is buried under 200 others. Pin it: it stays at the top of Linked References, and you can edit it right there.**
 
-![Roam Power Reference Pins](docs/media/hero.png)
+![Roam Power Reference Pins](https://raw.githubusercontent.com/dragonforce2010/roam-power-reference-pins/main/docs/media/market.gif)
+
+- 📌 **Right-click a reference, pin it, done.**
+- ✏️ **It is the real block, not a copy.** Edit it in place.
+- 🔝 **Always first,** however many references pile up.
 
 ▶ **[Watch the demo on YouTube](https://youtu.be/_YrhPVrDsUs)** · [All 10 Roam Power plugins in 50 seconds](https://youtu.be/i9vgICCSAX0)
 
-[简体中文说明](README.zh-CN.md)
+[简体中文说明](https://github.com/dragonforce2010/roam-power-reference-pins/blob/main/README.zh-CN.md)
 
-## Why
+## The details
 
 - **Hubs drown in references.** The decision, the definition, the canonical note — buried under daily-note chatter. Pin them.
 - **Native blocks.** Pinned references are rendered by Roam itself with their breadcrumb; edit them in place.
@@ -26,7 +30,7 @@
 1. Open a page, right-click the bullet of a reference → Extensions → **Pin to top of this page's references**.
 2. Reorder with ↑/↓, open in the sidebar, or unpin from the pinned section.
 
-![demo](docs/media/demo.gif)
+![Roam Power Reference Pins](https://raw.githubusercontent.com/dragonforce2010/roam-power-reference-pins/main/docs/media/hero.png)
 
 ## Commands
 
